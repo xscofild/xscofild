@@ -4,7 +4,7 @@
 
 **API Testing · UI Automation** | Java · Selenium · REST Assured · SQL
 
-Currently automating API and UI tests for a Spring Boot + MySQL application at **UpTeam GmbH** (Berlin, project-based since Apr 2026). Background in **IT infrastructure & networking** (Cisco, Linux, VPN) — I bring a systems-level perspective to QA: I think in terms of network layers, JWT lifecycle, HTTP-level debugging, and CI/CD environments.
+Project-based QA experience with a Spring Boot + MySQL application at **UpTeam GmbH** (Berlin, 2026). Background in **IT infrastructure & networking** (Cisco, Linux, VPN) — I bring a systems-level perspective to QA: I think in terms of network layers, JWT lifecycle, HTTP-level debugging, and CI/CD environments.
 
 ---
 
@@ -40,9 +40,9 @@ Currently automating API and UI tests for a Spring Boot + MySQL application at *
 
 ---
 
-### 💼 Current Project
+### 💼 Project Experience
 
-**Software QA Engineer (Project-based)** — UpTeam GmbH, Berlin · Apr 2026 – Present
+**QA / Test Automation (Project-based)** — UpTeam GmbH, Berlin · 2026
 
 Project **Onyx** — web-based task tracker (Spring Boot REST API, JWT auth, MySQL)
 
@@ -54,7 +54,7 @@ Project **Onyx** — web-based task tracker (Spring Boot REST API, JWT auth, MyS
 - Selenium POM for UI workflows, E2E scenarios across UI + API
 - Backend validation via JDBC, HTTP-level root-cause analysis
 
-🔗 [**upteam-edu/onyx-qa**](https://github.com/upteam-edu/onyx-qa)
+The project repository is internal; code is not part of this public portfolio.
 
 ---
 
@@ -63,9 +63,9 @@ Project **Onyx** — web-based task tracker (Spring Boot REST API, JWT auth, MyS
 | Project | Stack | Focus |
 |---|---|---|
 | 📱 [**QA76m_PhonebookAPI**](https://github.com/xscofild/QA76m_PhonebookAPI) | Java, OkHttp, TestNG, Gson | API automation framework with config-driven setup |
-| 🖥️ [**QA76m_DemoQA_POM**](https://github.com/xscofild/QA76m_DemoQA_POM) | Java, Selenium, TestNG | UI automation with Page Object Model |
+| 🖥️ [**QA76m_DemoQA_POM**](https://github.com/xscofild/QA76m_DemoQA_POM) | Java, Selenium, JUnit 5 | UI automation with Page Object Model |
 | 📞 [**QA76_PhonebookGUI**](https://github.com/xscofild/QA76_PhonebookGUI) | Java, Selenium, TestNG | UI tests + custom framework (models, data, fw layers) |
-| 📬 [**QA76m_Phonebook_Postman**](https://github.com/xscofild/QA76m_Phonebook_Postman) | Postman, Newman, GitHub Actions | Data-driven API tests with CI/CD pipeline |
+| 📬 [**QA76m_Phonebook_Postman**](https://github.com/xscofild/QA76m_Phonebook_Postman) | Postman, Postman CLI, GitHub Actions | API collection and CI workflow |
 | 🎯 [**QA-PRO-Preparation**](https://xscofild.github.io/QA-PRO-Preparation/) | HTML, JS | Self-built QA interview preparation app |
 
 ---
@@ -84,6 +84,16 @@ Project **Onyx** — web-based task tracker (Spring Boot REST API, JWT auth, MyS
 ### 🌍 Languages
 
 🇹🇲 Turkmen (native) · 🇷🇺 Russian (C2) · 🇹🇷 Turkish (C2) · 🇬🇧 English (C1) · 🇩🇪 German (A2)
+
+---
+
+### QA Services
+
+- **REST API testing:** positive and negative scenarios, authentication, response validation, Postman collections and actionable defect reports.
+- **Web application testing:** functional, exploratory and regression testing, reproducible bug reports and test cases.
+- **Test automation:** Java-based API and browser smoke tests, maintainable test code and CI integration.
+
+Scope, access, deliverables and acceptance criteria are agreed before starting any engagement.
 
 ---
 
