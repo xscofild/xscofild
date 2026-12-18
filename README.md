@@ -78,6 +78,7 @@ The project repository is internal; code is not part of this public portfolio.
 - **Google Cybersecurity Professional Certificate** — Coursera / Google · 2024
 - **B.Sc. Computer Science & Telecommunications** — NTU Kharkiv Polytechnic · 2015–2018
   - Thesis: *Modeling Real-Time Traffic Intensity* — 97/100
+- **Information Security in Telecommunications** — BSUIR, Minsk · 2013–2015 (undergraduate studies)
 - **Cisco Networking Academy** — Networking Essentials · 2018
 
 ---
