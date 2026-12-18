@@ -689,6 +689,9 @@ async function main() {
   const data = await loadData();
   const levels = await buildPortrait(join(ROOT, "avatar.jpg"));
   await mkdir(CARDS, { recursive: true });
+  const only = process.argv.includes("--only")
+    ? new Set(process.argv.slice(process.argv.indexOf("--only") + 1))
+    : null;
   const specs = [
     ["header", (theme) => headerCard(theme, config, levels)],
     ["about", (theme) => aboutCard(theme, config)],
@@ -703,13 +706,15 @@ async function main() {
   ];
   for (const theme of Object.values(THEMES)) {
     for (const [name, build] of specs) {
+      if (only && !only.has(name)) continue;
       const spec = build(theme);
       const doc = await svgDoc({ theme, ...spec });
       await writeFile(join(CARDS, `${name}-${theme.id}.svg`), doc);
     }
   }
   await writeFile(join(REPO, "README.md"), readme(config));
-  console.log(`Rendered ${specs.length * 2} cards into profile/cards/`);
+  const written = only ? [...only].length * 2 : specs.length * 2;
+  console.log(`Rendered ${written} cards into profile/cards/`);
 }
 
 main().catch((error) => {

@@ -169,5 +169,147 @@ export async function buildPortrait(avatarPath) {
     const curved = Math.max(0, Math.min(1, (tone[index] - low) / (high - low || 1))) ** 0.78;
     levels[index] = 1 + Math.min(6, Math.round(curved * 6));
   }
-  return [...keepLargest(levels)];
+  return [...centerPortrait(keepLargest(levels))];
+}
+
+/** Drop the wall pixels above the hair, then seat the head in the middle of the grid. */
+function centerPortrait(levels) {
+  const size = 40;
+  const grid = Uint8Array.from(levels);
+
+  let hairTop = 0;
+  for (let y = 0; y < 20; y += 1) {
+    let run = 0;
+    let best = 0;
+    for (let x = 0; x < size; x += 1) {
+      const value = grid[y * size + x];
+      if (value >= 1 && value <= 3) {
+        run += 1;
+        best = Math.max(best, run);
+      } else {
+        run = 0;
+      }
+    }
+    if (best >= 8) {
+      hairTop = y;
+      break;
+    }
+  }
+  for (let y = 0; y < hairTop; y += 1) {
+    for (let x = 0; x < size; x += 1) grid[y * size + x] = 0;
+  }
+  for (let y = hairTop; y < hairTop + 6; y += 1) {
+    const dark = [];
+    for (let x = 0; x < size; x += 1) {
+      const value = grid[y * size + x];
+      if (value >= 1 && value <= 3) dark.push(x);
+    }
+    if (!dark.length) continue;
+    const left = dark[0];
+    const right = dark[dark.length - 1];
+    for (let x = 0; x < size; x += 1) {
+      const value = grid[y * size + x];
+      if (value >= 4 && (x < left - 1 || x > right + 1)) grid[y * size + x] = 0;
+    }
+  }
+
+  let top = size;
+  let left = size;
+  let right = -1;
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (grid[y * size + x]) top = Math.min(top, y);
+    }
+  }
+  for (let y = top; y < Math.min(size, top + 18); y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (!grid[y * size + x]) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+    }
+  }
+  const shiftX = Math.round((size - 1 - (right - left)) / 2 - left);
+  const shiftY = 4 - top;
+  const placed = new Uint8Array(size * size);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const value = grid[y * size + x];
+      if (!value) continue;
+      const nx = x + shiftX;
+      const ny = y + shiftY;
+      if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+      placed[ny * size + nx] = value;
+    }
+  }
+
+  for (let y = 0; y < 12; y += 1) {
+    let edgeLeft = -1;
+    let edgeRight = -1;
+    for (let x = 0; x < size; x += 1) {
+      if (!placed[y * size + x]) continue;
+      if (edgeLeft < 0) edgeLeft = x;
+      edgeRight = x;
+    }
+    if (edgeLeft < 0) continue;
+    if (placed[y * size + edgeLeft] >= 4) placed[y * size + edgeLeft] = 0;
+    if (edgeRight !== edgeLeft && placed[y * size + edgeRight] >= 4) placed[y * size + edgeRight] = 0;
+  }
+
+  let headLeft = size;
+  let headRight = -1;
+  let headTop = size;
+  for (let y = 0; y < 24; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      if (!placed[y * size + x]) continue;
+      headLeft = Math.min(headLeft, x);
+      headRight = Math.max(headRight, x);
+      headTop = Math.min(headTop, y);
+    }
+  }
+  const nudgeX = headRight >= 0 ? Math.round((size - 1 - (headRight - headLeft)) / 2 - headLeft) : 0;
+  const nudgeY = 4 - headTop;
+  if (nudgeX || nudgeY) {
+    const nudged = new Uint8Array(size * size);
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        const value = placed[y * size + x];
+        if (!value) continue;
+        const nx = x + nudgeX;
+        const ny = y + nudgeY;
+        if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+        nudged[ny * size + nx] = value;
+      }
+    }
+    placed.set(nudged);
+  }
+
+  const seen = new Uint8Array(size * size);
+  let best = [];
+  for (let index = 0; index < placed.length; index += 1) {
+    if (!placed[index] || seen[index]) continue;
+    const stack = [index];
+    seen[index] = 1;
+    const cells = [index];
+    while (stack.length) {
+      const point = stack.pop();
+      const x = point % size;
+      const y = (point / size) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+        const next = ny * size + nx;
+        if (seen[next] || !placed[next]) continue;
+        seen[next] = 1;
+        stack.push(next);
+        cells.push(next);
+      }
+    }
+    if (cells.length > best.length) best = cells;
+  }
+  const keep = new Set(best);
+  for (let index = 0; index < placed.length; index += 1) {
+    if (!keep.has(index)) placed[index] = 0;
+  }
+  return placed;
 }
