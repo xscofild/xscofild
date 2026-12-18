@@ -30,10 +30,10 @@ const THEMES = {
     accent: "#E1141A",
     bright: "#FF5A5E",
     empty: "#24100F",
-    grid: "#5A2428",
+    grid: "#221011",
     tile: "#1C1012",
     ramp: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-    portrait: ["#1E0F10", "#4A0C11", "#5A0D12", "#7A1016", "#9A1218", "#C4161C", "#E1141A", "#FF5A5E"],
+    portrait: ["#221011", "#4A0D12", "#6B1117", "#8F141B", "#B5161D", "#D91B22", "#F04E53", "#FF8588"],
   },
   light: {
     id: "light",
@@ -44,10 +44,10 @@ const THEMES = {
     accent: "#E1141A",
     bright: "#E1141A",
     empty: "#F1E2DD",
-    grid: "#F1E2DD",
+    grid: "#EFE2DC",
     tile: "#FFF9F6",
     ramp: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-    portrait: ["#F1E2DD", "#9A0B10", "#C11218", "#E1141A", "#E85C54", "#F08A80", "#F4B0A6", "#F7C6BF"],
+    portrait: ["#EFE2DC", "#7A090D", "#A80D12", "#D4141A", "#E1423E", "#EA7A72", "#F2A8A0", "#F7D0CB"],
   },
 };
 
@@ -210,11 +210,12 @@ function headerCard(theme, config, levels) {
     }
   }
 
-  const nameX = 440;
-  const nameY = 78;
+  const nameX = 420;
+  const nameY = 62;
   const nameCell = 16;
   const nameGap = 3;
   const namePitch = nameCell + nameGap;
+  const pad = 2;
   const rand = mulberry32(0x5e4d);
   let column = 0;
   const columns = [];
@@ -225,29 +226,32 @@ function headerCard(theme, config, levels) {
   }
   const cols = column - 1;
   const rows = 7;
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
+  const framedCols = cols + pad * 2;
+  const framedRows = rows + pad * 2;
+  parts.push(`<defs><filter id="letterglow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="1.3" flood-color="#E1141A" flood-opacity="0.8"/></filter></defs>`);
+  for (let row = 0; row < framedRows; row += 1) {
+    for (let col = 0; col < framedCols; col += 1) {
       parts.push(square(nameX + col * namePitch, nameY + row * namePitch, nameCell, theme.grid, 2));
     }
   }
   columns.forEach(({ glyph, column: start }) => {
     for (let row = 0; row < glyph.length; row += 1) {
       for (let col = 0; col < glyph[row].length; col += 1) {
-        const x = nameX + (start + col) * namePitch;
-        const y = nameY + row * namePitch;
+        const x = nameX + (start + pad + col) * namePitch;
+        const y = nameY + (row + pad) * namePitch;
         if (glyph[row][col] === "1") {
           const delay = (start + col) * 0.035;
-          parts.push(square(x, y, nameCell, theme.bright, 2, `class="sq letter" style="animation-delay:${delay}s"`));
+          parts.push(square(x, y, nameCell, "#E1141A", 2, `class="sq letter" filter="url(#letterglow)" style="animation-delay:${delay}s"`));
         } else if (rand() < 0.22) {
           parts.push(square(x, y, nameCell, theme.ramp[1 + (rand() > 0.5 ? 1 : 0)], 2, `class="sq noise" opacity="0"`));
         }
       }
     }
   });
-  const gridWidth = cols * namePitch - nameGap;
-  parts.push(`<rect class="sweep" x="${nameX}" y="${nameY}" width="28" height="${rows * namePitch - nameGap}" fill="${theme.id === "dark" ? "#FFD0D0" : "#FFFFFF"}" opacity="0"/>`);
+  const gridWidth = framedCols * namePitch - nameGap;
+  parts.push(`<rect class="sweep" x="${nameX}" y="${nameY + pad * namePitch}" width="28" height="${rows * namePitch - nameGap}" fill="${theme.id === "dark" ? "#FFD0D0" : "#FFFFFF"}" opacity="0"/>`);
 
-  const textY = nameY + rows * namePitch + 36;
+  const textY = nameY + framedRows * namePitch + 28;
   parts.push(`<text class="bold" x="${nameX}" y="${textY}" font-size="20">${esc(config.role)}</text>`);
   parts.push(`<circle cx="${nameX + 5}" cy="${textY + 28}" r="4" fill="${theme.accent}"/>`);
   parts.push(`<text class="muted" x="${nameX + 16}" y="${textY + 33}" font-size="16">${esc(config.location)}</text>`);
@@ -257,7 +261,7 @@ ${POP}
 .letter{opacity:1;animation:spell ${CYCLE}s linear infinite both}
 .noise{opacity:0;animation:noise ${CYCLE}s linear infinite both}
 .sweep{animation:sweep ${CYCLE}s linear infinite}
-@keyframes spell{0%,8%{opacity:0;transform:scale(.4)}20%,76%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.45)}}
+@keyframes spell{0%,8%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:none}46%{opacity:1}52%{opacity:.8}60%,76%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.45)}}
 @keyframes noise{0%,18%{opacity:.9}32%,100%{opacity:0}}
 @keyframes sweep{0%,42%{transform:translateX(0);opacity:0}50%{opacity:.35}66%{transform:translateX(${gridWidth}px);opacity:0}100%{opacity:0}}`;
   return {

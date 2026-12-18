@@ -1,69 +1,14 @@
 import sharp from "sharp";
 
-// GitHub avatar is 460×460. The face sits in the top-right; the left side is a laptop and monitors.
-const CROP = { left: 170, top: 0, width: 290, height: 290 };
-const WORK = 280;
+// GitHub avatar, 460×460. The face is in the top-right; the left side is a laptop,
+// monitors, and the forearm with the watch.
 const SIZE = 40;
 
 const lumaOf = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
-const satOf = (r, g, b) => {
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  return max === 0 ? 0 : (max - min) / max;
-};
 
-const isSkin = (r, g, b) => {
-  const tone = lumaOf(r, g, b);
-  if (b > r + 6 && b > 80) return false;
-  if (satOf(r, g, b) > 0.62 && b > 70 && r < b + 30) return false;
-  return r > 112 && r > g + 8 && r > b + 8 && tone > 48 && tone < 230 && r - b < 135;
-};
-
-const isDark = (r, g, b) => {
-  const tone = lumaOf(r, g, b);
-  if (b > r + 10 && b > 60) return false;
-  return tone < 112 && satOf(r, g, b) < 0.55;
-};
-
-function components(mask, width) {
+function largestComponent(mask, width, height) {
   const seen = new Uint8Array(mask.length);
-  const found = [];
-  for (let index = 0; index < mask.length; index += 1) {
-    if (!mask[index] || seen[index]) continue;
-    const stack = [index];
-    seen[index] = 1;
-    const cells = [index];
-    let minX = index % width;
-    let maxX = minX;
-    let minY = (index / width) | 0;
-    let maxY = minY;
-    while (stack.length) {
-      const point = stack.pop();
-      const x = point % width;
-      const y = (point / width) | 0;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width || ny >= width) continue;
-        const next = ny * width + nx;
-        if (seen[next] || !mask[next]) continue;
-        seen[next] = 1;
-        stack.push(next);
-        cells.push(next);
-        minX = Math.min(minX, nx);
-        maxX = Math.max(maxX, nx);
-        minY = Math.min(minY, ny);
-        maxY = Math.max(maxY, ny);
-      }
-    }
-    found.push({ cells, minX, maxX, minY, maxY, n: cells.length });
-  }
-  return found;
-}
-
-function keepLargest(mask, width) {
   let best = [];
-  const seen = new Uint8Array(mask.length);
   for (let index = 0; index < mask.length; index += 1) {
     if (!mask[index] || seen[index]) continue;
     const stack = [index];
@@ -76,7 +21,7 @@ function keepLargest(mask, width) {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx;
         const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width || ny >= width) continue;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
         const next = ny * width + nx;
         if (seen[next] || !mask[next]) continue;
         seen[next] = 1;
@@ -88,194 +33,101 @@ function keepLargest(mask, width) {
   }
   mask.fill(0);
   for (const index of best) mask[index] = 1;
+  return best;
 }
 
-/** Seat the head in the middle of the 40×40 grid and drop isolated background specks. */
-function placePortrait(levels) {
-  const grid = Uint8Array.from(levels);
-  for (let pass = 0; pass < 2; pass += 1) {
-    const next = grid.slice();
-    for (let y = 0; y < SIZE; y += 1) {
-      for (let x = 0; x < SIZE; x += 1) {
-        if (!grid[y * SIZE + x]) continue;
-        let neighbors = 0;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
-          if (grid[ny * SIZE + nx]) neighbors += 1;
-        }
-        const whisker = y < 16 && neighbors === 1 && (x === 0 || !grid[y * SIZE + x - 1]);
-        if (neighbors < 1 || whisker || (y < 12 && neighbors < 2)) next[y * SIZE + x] = 0;
-      }
-    }
-    grid.set(next);
-  }
-
-  let top = SIZE;
-  let left = SIZE;
-  let right = -1;
-  for (let y = 0; y < SIZE; y += 1) {
-    for (let x = 0; x < SIZE; x += 1) {
-      if (grid[y * SIZE + x]) top = Math.min(top, y);
+function boxBlur(source, width, height, radius) {
+  const out = new Float32Array(source.length);
+  const tmp = new Float32Array(source.length);
+  for (let y = 0; y < height; y += 1) {
+    let sum = 0;
+    for (let x = 0; x < width; x += 1) {
+      sum += source[y * width + x];
+      if (x >= radius) sum -= source[y * width + x - radius];
+      const start = Math.max(0, x - radius + 1);
+      tmp[y * width + x] = sum / (x - start + 1);
     }
   }
-  const headBottom = Math.min(SIZE, top + 22);
-  for (let y = top; y < headBottom; y += 1) {
-    for (let x = 0; x < SIZE; x += 1) {
-      if (!grid[y * SIZE + x]) continue;
-      left = Math.min(left, x);
-      right = Math.max(right, x);
+  for (let x = 0; x < width; x += 1) {
+    let sum = 0;
+    for (let y = 0; y < height; y += 1) {
+      sum += tmp[y * width + x];
+      if (y >= radius) sum -= tmp[(y - radius) * width + x];
+      const start = Math.max(0, y - radius + 1);
+      out[y * width + x] = sum / (y - start + 1);
     }
   }
-  const shiftX = right >= 0 ? Math.round((SIZE - 1 - (right - left)) / 2 - left) : 0;
-  const shiftY = 4 - top;
-  const placed = new Uint8Array(SIZE * SIZE);
-  for (let y = 0; y < SIZE; y += 1) {
-    for (let x = 0; x < SIZE; x += 1) {
-      const value = grid[y * SIZE + x];
-      if (!value) continue;
-      const nx = x + shiftX;
-      const ny = y + shiftY;
-      if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
-      placed[ny * SIZE + nx] = value;
-    }
-  }
-  return placed;
+  return out;
 }
 
-/** 40×40 levels. 0 = empty grid cell. 1 = darkest subject, 7 = brightest skin. */
+/** 40×40 levels. 0 = empty grid. 1 = darkest hair/shirt, 7 = brightest skin. */
 export async function buildPortrait(avatarPath) {
-  const { data } = await sharp(avatarPath)
-    .extract(CROP)
-    .resize(WORK, WORK, { fit: "fill" })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  const red = new Uint8Array(WORK * WORK);
-  const green = new Uint8Array(WORK * WORK);
-  const blue = new Uint8Array(WORK * WORK);
-  const tone = new Float32Array(WORK * WORK);
-  const skin = new Uint8Array(WORK * WORK);
-  for (let index = 0; index < WORK * WORK; index += 1) {
-    red[index] = data[index * 3];
-    green[index] = data[index * 3 + 1];
-    blue[index] = data[index * 3 + 2];
-    tone[index] = lumaOf(red[index], green[index], blue[index]);
-    if (isSkin(red[index], green[index], blue[index])) skin[index] = 1;
+  const { data, info } = await sharp(avatarPath).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const width = info.width;
+  const height = info.height;
+  const count = width * height;
+  const tone = new Float32Array(count);
+  const skin = new Uint8Array(count);
+  const dark = new Uint8Array(count);
+  for (let index = 0; index < count; index += 1) {
+    const r = data[index * 3];
+    const g = data[index * 3 + 1];
+    const b = data[index * 3 + 2];
+    const y = lumaOf(r, g, b);
+    tone[index] = y;
+    const max = Math.max(r, g, b);
+    const sat = max === 0 ? 0 : (max - Math.min(r, g, b)) / max;
+    if (r > 120 && r > g + 10 && r > b + 10 && y > 55 && y < 225 && r - b < 120 && !(b > r + 8 && b > 90)) {
+      skin[index] = 1;
+    }
+    if (y < 115 && sat < 0.48 && !(b > r + 12 && b > 70)) dark[index] = 1;
   }
 
-  const face = components(skin, WORK)
-    .filter((entry) => entry.minY < WORK * 0.45 && entry.maxY < WORK * 0.85 && entry.n > 1500)
-    .sort((a, b) => b.n - a.n)[0];
-  if (!face) throw new Error("Could not find a face in profile/avatar.jpg");
-
-  const subject = new Uint8Array(WORK * WORK);
-  for (const index of face.cells) subject[index] = 1;
-
-  let top = WORK;
-  for (const index of face.cells) top = Math.min(top, (index / WORK) | 0);
-  const rowLeft = [];
-  for (let y = top + 42; y < top + 68; y += 1) {
-    for (let x = 0; x < WORK; x += 1) {
-      if (subject[y * WORK + x]) {
-        rowLeft.push(x);
-        break;
-      }
-    }
+  const face = skin.slice();
+  const faceCells = largestComponent(face, width, height);
+  let top = height;
+  const upperX = [];
+  for (const index of faceCells) {
+    const y = (index / width) | 0;
+    if (y < 150) upperX.push(index % width);
+    top = Math.min(top, y);
   }
-  rowLeft.sort((a, b) => a - b);
-  const cheekLeft = rowLeft[Math.floor(rowLeft.length * 0.75)] ?? 80;
-  const cutX = cheekLeft - 2;
-  const cutY = top + 56;
-  for (let y = cutY; y < WORK; y += 1) {
-    const runs = [];
-    let start = -1;
-    for (let x = 0; x <= WORK; x += 1) {
-      const on = x < WORK && subject[y * WORK + x];
-      if (on && start < 0) start = x;
-      if (!on && start >= 0) {
-        runs.push([start, x - 1]);
-        start = -1;
-      }
-    }
-    for (let index = 0; index < runs.length; index += 1) {
-      const [runLeft, runRight] = runs[index];
-      const next = runs[index + 1];
-      const detached = next && next[0] - runRight > 8;
-      if (runRight < cutX || (detached && runRight < cheekLeft + 40 && y > cutY + 50)) {
-        for (let x = runLeft; x <= runRight; x += 1) subject[y * WORK + x] = 0;
-      }
-    }
+  upperX.sort((a, b) => a - b);
+  const cheek = upperX[Math.floor(upperX.length * 0.08)] ?? 250;
+  for (let y = 152; y < height; y += 1) {
+    for (let x = 0; x < cheek + 8; x += 1) face[y * width + x] = 0;
   }
 
-  let fx0 = WORK;
+  let fx0 = width;
   let fx1 = 0;
-  let fy0 = WORK;
+  let fy0 = height;
   let fy1 = 0;
-  for (let index = 0; index < subject.length; index += 1) {
-    if (!subject[index]) continue;
-    const x = index % WORK;
-    const y = (index / WORK) | 0;
+  for (let index = 0; index < face.length; index += 1) {
+    if (!face[index]) continue;
+    const x = index % width;
+    const y = (index / width) | 0;
     fx0 = Math.min(fx0, x);
     fx1 = Math.max(fx1, x);
     fy0 = Math.min(fy0, y);
     fy1 = Math.max(fy1, y);
   }
-  const faceWidth = fx1 - fx0;
-  const centerX = (fx0 + fx1) / 2;
-  const mouthY = fy0 + (fy1 - fy0) * 0.58;
 
-  const outside = new Uint8Array(WORK * WORK);
-  const queue = [];
-  const markOutside = (index) => {
-    if (outside[index] || subject[index]) return;
-    outside[index] = 1;
-    queue.push(index);
-  };
-  for (let x = 0; x < WORK; x += 1) {
-    markOutside(x);
-    markOutside((WORK - 1) * WORK + x);
-  }
-  for (let y = 0; y < WORK; y += 1) {
-    markOutside(y * WORK);
-    markOutside(y * WORK + WORK - 1);
-  }
-  while (queue.length) {
-    const point = queue.pop();
-    const x = point % WORK;
-    const y = (point / WORK) | 0;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx;
-      const ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= WORK || ny >= WORK) continue;
-      markOutside(ny * WORK + nx);
-    }
-  }
-  for (let y = fy0; y < mouthY; y += 1) {
-    for (let x = fx0 + 6; x < fx1 - 6; x += 1) {
-      const index = y * WORK + x;
-      if (!subject[index] && !outside[index]) subject[index] = 1;
-    }
-  }
-
+  const subject = face.slice();
   let edge = [];
   for (let index = 0; index < subject.length; index += 1) if (subject[index]) edge.push(index);
-  for (let step = 0; step < 36; step += 1) {
+  for (let step = 0; step < 26; step += 1) {
     const next = [];
     for (const point of edge) {
-      const x = point % WORK;
-      const y = (point / WORK) | 0;
+      const x = point % width;
+      const y = (point / width) | 0;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx;
         const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= WORK || ny >= WORK) continue;
-        const index = ny * WORK + nx;
-        if (subject[index] || !isDark(red[index], green[index], blue[index])) continue;
-        if (nx < fx0 - 2 || nx > fx1 + 6) continue;
-        if (ny > fy1 + 8) continue;
-        if (nx < cutX && ny > cutY - 10) continue;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+        const index = ny * width + nx;
+        if (subject[index] || !dark[index]) continue;
+        if (nx < fx0 - 6 || nx > fx1 + 10 || ny > fy1 + 6) continue;
+        if (ny >= 148 && nx < cheek + 8) continue;
         subject[index] = 1;
         next.push(index);
       }
@@ -284,86 +136,248 @@ export async function buildPortrait(avatarPath) {
     if (!edge.length) break;
   }
 
-  for (let y = fy1 - 2; y < Math.min(WORK, fy1 + 28); y += 1) {
-    const progress = Math.max(0, (y - fy1) / 28);
-    const x0 = Math.round(centerX - faceWidth * 0.04);
-    const x1 = Math.round(centerX + faceWidth * (0.12 + progress * 0.16));
-    for (let x = x0; x <= x1; x += 1) {
-      if (x < 0 || x >= WORK) continue;
-      const index = y * WORK + x;
-      if (isDark(red[index], green[index], blue[index])) subject[index] = 1;
+  const outside = new Uint8Array(count);
+  const queue = [0];
+  outside[0] = 1;
+  while (queue.length) {
+    const point = queue.pop();
+    const x = point % width;
+    const y = (point / width) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const index = ny * width + nx;
+      if (outside[index] || subject[index]) continue;
+      outside[index] = 1;
+      queue.push(index);
     }
   }
+  for (let y = fy0; y < fy1 + 4; y += 1) {
+    for (let x = fx0 - 4; x < fx1 + 8; x += 1) {
+      if (x < 0 || x >= width || y < 0 || y >= height) continue;
+      const index = y * width + x;
+      if (!subject[index] && !outside[index]) subject[index] = 1;
+    }
+  }
+  for (let y = 148; y < height; y += 1) {
+    for (let x = 0; x < cheek + 6; x += 1) subject[y * width + x] = 0;
+  }
+  largestComponent(subject, width, height);
 
-  const closed = subject.slice();
-  for (let y = 0; y < WORK; y += 1) {
-    for (let x = 0; x < WORK; x += 1) {
-      if (subject[y * WORK + x]) continue;
-      if (y > mouthY + 6 || x < fx0 - 8 || x > fx1 + 4) continue;
-      let near = 0;
-      for (let dy = -2; dy <= 2; dy += 1) {
-        for (let dx = -2; dx <= 2; dx += 1) {
-          const ny = y + dy;
-          const nx = x + dx;
-          if (nx < 0 || ny < 0 || nx >= WORK || ny >= WORK) continue;
-          if (subject[ny * WORK + nx]) near += 1;
-        }
+  let hx0 = width;
+  let hx1 = 0;
+  let hy0 = height;
+  let hy1 = 0;
+  let shirtSum = 0;
+  let shirtCount = 0;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const index = y * width + x;
+      if (subject[index]) {
+        hx0 = Math.min(hx0, x);
+        hx1 = Math.max(hx1, x);
+        hy0 = Math.min(hy0, y);
+        hy1 = Math.max(hy1, y);
       }
-      if (near >= 8 && lumaOf(red[y * WORK + x], green[y * WORK + x], blue[y * WORK + x]) < 160) {
-        closed[y * WORK + x] = 1;
+      if (y > 250 && x > 320 && tone[index] < 75) {
+        shirtSum += tone[index];
+        shirtCount += 1;
       }
     }
   }
-  subject.set(closed);
-  for (let y = top + 128; y < WORK; y += 1) {
-    for (let x = 0; x < cheekLeft + 40; x += 1) subject[y * WORK + x] = 0;
-  }
-  for (let y = Math.max(0, fy1 - 16); y < WORK; y += 1) {
-    for (let x = 0; x < cheekLeft + 32; x += 1) subject[y * WORK + x] = 0;
-  }
-  for (let y = cutY; y < fy1 - 16; y += 1) {
-    for (let x = 0; x < cutX; x += 1) subject[y * WORK + x] = 0;
-  }
-  keepLargest(subject, WORK);
+  const shirtLuma = shirtCount ? shirtSum / shirtCount : 28;
 
-  const factor = WORK / SIZE;
-  const coverage = new Float32Array(SIZE * SIZE);
-  const cellTone = new Float32Array(SIZE * SIZE);
-  for (let gy = 0; gy < SIZE; gy += 1) {
-    for (let gx = 0; gx < SIZE; gx += 1) {
-      let count = 0;
-      let sum = 0;
-      const x0 = Math.floor(gx * factor);
-      const y0 = Math.floor(gy * factor);
-      const x1 = Math.floor((gx + 1) * factor);
-      const y1 = Math.floor((gy + 1) * factor);
-      for (let y = y0; y < y1; y += 1) {
-        for (let x = x0; x < x1; x += 1) {
-          const index = y * WORK + x;
-          if (!subject[index]) continue;
-          count += 1;
-          sum += tone[index];
-        }
-      }
-      const area = (x1 - x0) * (y1 - y0);
-      coverage[gy * SIZE + gx] = count / area;
-      cellTone[gy * SIZE + gx] = count ? sum / count : 0;
+  const blurred = boxBlur(tone, width, height, 12);
+  const enhanced = new Float32Array(count);
+  for (let index = 0; index < count; index += 1) {
+    const local = tone[index] + 0.7 * (tone[index] - blurred[index]);
+    enhanced[index] = Math.max(0, Math.min(255, local));
+  }
+
+  const headW = hx1 - hx0 + 1;
+  const headH = hy1 - hy0 + 1;
+  const targetW = 28;
+  const targetH = Math.max(1, Math.round(headH * targetW / headW));
+  const headGray = Buffer.alloc(headW * headH);
+  const headMask = Buffer.alloc(headW * headH);
+  for (let y = 0; y < headH; y += 1) {
+    for (let x = 0; x < headW; x += 1) {
+      const index = (hy0 + y) * width + (hx0 + x);
+      const dest = y * headW + x;
+      headGray[dest] = Math.round(enhanced[index]);
+      headMask[dest] = subject[index] ? 255 : 0;
     }
   }
-
-  const values = [];
-  for (let index = 0; index < coverage.length; index += 1) {
-    if (coverage[index] > 0.42) values.push(cellTone[index]);
+  const grayResized = await sharp(headGray, { raw: { width: headW, height: headH, channels: 1 } })
+    .resize(targetW, targetH, { kernel: "lanczos3" })
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const maskResized = await sharp(headMask, { raw: { width: headW, height: headH, channels: 1 } })
+    .resize(targetW, targetH, { kernel: "lanczos3" })
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const graySmall = grayResized.data;
+  const maskSmall = maskResized.data;
+  if (graySmall.length !== targetW * targetH || maskSmall.length !== targetW * targetH) {
+    throw new Error(`Portrait resize returned ${graySmall.length} bytes, expected ${targetW * targetH}`);
   }
-  values.sort((a, b) => a - b);
-  const percentile = (ratio) => values[Math.max(0, Math.min(values.length - 1, Math.floor(ratio * (values.length - 1))))] || 0;
-  const low = percentile(0.06);
-  const high = percentile(0.92);
+
   const levels = new Uint8Array(SIZE * SIZE);
-  for (let index = 0; index < levels.length; index += 1) {
-    if (coverage[index] <= 0.42) continue;
-    const normalized = Math.max(0, Math.min(1, (cellTone[index] - low) / (high - low || 1)));
-    levels[index] = 1 + Math.min(6, Math.round((normalized ** 0.92) * 6));
+  const samples = [];
+  const originX = Math.round((SIZE - targetW) / 2);
+  const originY = 4;
+  for (let y = 0; y < targetH; y += 1) {
+    for (let x = 0; x < targetW; x += 1) {
+      if (maskSmall[y * targetW + x] < 96) continue;
+      const gy = originY + y;
+      const gx = originX + x;
+      if (gy < 0 || gy >= SIZE || gx < 0 || gx >= SIZE) continue;
+      samples.push({ y: gy, x: gx, tone: graySmall[y * targetW + x], head: true });
+    }
   }
-  return [...placePortrait(levels)];
+
+  let chin = originY;
+  for (let y = SIZE - 1; y >= originY; y -= 1) {
+    let hit = 0;
+    for (let x = 16; x < 24; x += 1) {
+      if (samples.some((sample) => sample.y === y && sample.x === x)) hit += 1;
+    }
+    if (hit > 2) {
+      chin = y;
+      break;
+    }
+  }
+  const neck = Math.max(originY, chin - 1);
+  for (let y = neck; y < SIZE; y += 1) {
+    const progress = (y - neck) / Math.max(1, SIZE - 1 - neck);
+    const smooth = progress * progress * (3 - 2 * progress);
+    const half = 6 + smooth * 11.5;
+    const x0 = Math.max(3, Math.round(SIZE / 2 - half));
+    const x1 = Math.min(SIZE - 4, Math.round(SIZE / 2 + half));
+    const shade = shirtLuma * (0.9 + 0.2 * (1 - smooth));
+    for (let x = x0; x <= x1; x += 1) {
+      if (samples.some((sample) => sample.y === y && sample.x === x)) continue;
+      samples.push({ y, x, tone: shade, head: false });
+    }
+  }
+
+  const kept = samples.filter((sample) => {
+    const stack = [`${sample.x},${sample.y}`];
+    return true;
+  });
+  const present = new Uint8Array(SIZE * SIZE);
+  for (const sample of kept) present[sample.y * SIZE + sample.x] = 1;
+  const component = present.slice();
+  largestComponent(component, SIZE, SIZE);
+  const headTones = kept.filter((sample) => sample.head && component[sample.y * SIZE + sample.x]).map((sample) => sample.tone).sort((a, b) => a - b);
+  const percentile = (ratio) => headTones[Math.max(0, Math.min(headTones.length - 1, Math.floor(ratio * (headTones.length - 1))))] || 0;
+  const low = percentile(0.08);
+  const high = percentile(0.96);
+  for (const sample of kept) {
+    if (!component[sample.y * SIZE + sample.x]) continue;
+    if (!sample.head && sample.tone <= low + 18) {
+      levels[sample.y * SIZE + sample.x] = sample.tone < shirtLuma + 10 ? 1 : 2;
+      continue;
+    }
+    const normalized = Math.max(0, Math.min(1, (sample.tone - low) / (high - low || 1)));
+    levels[sample.y * SIZE + sample.x] = 1 + Math.min(6, Math.round((normalized ** 1.05) * 6));
+  }
+
+  // Fill gaps inside the head (eyes and beard) so they stay dark crimson, not empty grid.
+  const filled = levels.slice();
+  const seen = new Uint8Array(levels.length);
+  const flood = [0];
+  seen[0] = 1;
+  while (flood.length) {
+    const point = flood.pop();
+    const x = point % SIZE;
+    const y = (point / SIZE) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
+      const index = ny * SIZE + nx;
+      if (seen[index] || levels[index]) continue;
+      seen[index] = 1;
+      flood.push(index);
+    }
+  }
+  for (let y = 4; y <= chin; y += 1) {
+    let left = SIZE;
+    let right = -1;
+    for (let x = 0; x < SIZE; x += 1) {
+      if (!levels[y * SIZE + x]) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+    }
+    for (let x = left; x <= right; x += 1) {
+      const index = y * SIZE + x;
+      if (levels[index] || seen[index]) continue;
+      filled[index] = 2;
+    }
+  }
+  for (let pass = 0; pass < 2; pass += 1) {
+    const next = filled.slice();
+    for (let y = 4; y <= chin; y += 1) {
+      for (let x = 1; x < SIZE - 1; x += 1) {
+        const index = y * SIZE + x;
+        if (filled[index]) continue;
+        const near = [];
+        for (let dy = -1; dy <= 1; dy += 1) {
+          for (let dx = -1; dx <= 1; dx += 1) {
+            if (!dx && !dy) continue;
+            const value = filled[(y + dy) * SIZE + (x + dx)];
+            if (value) near.push(value);
+          }
+        }
+        if (near.length >= 5) {
+          near.sort((a, b) => a - b);
+          next[index] = near[Math.floor(near.length / 2)];
+        }
+      }
+    }
+    filled.set(next);
+  }
+  for (let y = Math.max(4, chin - 3); y <= Math.min(SIZE - 2, chin + 3); y += 1) {
+    for (let x = 14; x <= 26; x += 1) {
+      const index = y * SIZE + x;
+      if (filled[index]) continue;
+      if (filled[(y - 1) * SIZE + x] && filled[(y + 1) * SIZE + x]) filled[index] = 2;
+    }
+  }
+  for (let y = 4; y <= 14; y += 1) {
+    for (let x = 0; x < SIZE; x += 1) {
+      if (!filled[y * SIZE + x]) continue;
+      let neighbors = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= SIZE || ny >= SIZE) continue;
+        if (filled[ny * SIZE + nx]) neighbors += 1;
+      }
+      if (neighbors < 2) filled[y * SIZE + x] = 0;
+    }
+  }
+  for (let y = 4; y <= chin; y += 1) {
+    let runStart = -1;
+    const runs = [];
+    for (let x = 0; x <= SIZE; x += 1) {
+      const on = x < SIZE && filled[y * SIZE + x];
+      if (on && runStart < 0) runStart = x;
+      if (!on && runStart >= 0) {
+        runs.push([runStart, x - 1]);
+        runStart = -1;
+      }
+    }
+    if (runs.length < 2) continue;
+    const main = runs.reduce((best, run) => (run[1] - run[0] > best[1] - best[0] ? run : best), runs[0]);
+    for (const run of runs) {
+      if (run === main || run[0] - main[1] < 2) continue;
+      for (let x = run[0]; x <= run[1]; x += 1) filled[y * SIZE + x] = 0;
+    }
+  }
+  return [...filled];
 }
