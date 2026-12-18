@@ -1,144 +1,117 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="Serdar Kerimov — QA Automation Engineer, M.Sc. Web Engineering at TU Chemnitz, Chemnitz, Germany" src="assets/header-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
+  <img alt="SERDAR, QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz), Chemnitz, Germany" src="profile/cards/header-dark.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/about-light.svg">
-  <img alt="git log: M.Sc. Web Engineering at TU Chemnitz (start Apr 2027); AQA internship at UpTeam GmbH, Berlin (Apr–May 2026); QA Manual and Automation Tester at AIT TR GmbH (960 UE + 160h); Google Cybersecurity and Google AI Essentials (2024); B.Sc. Telecommunications at NTU KhPI (240 ECTS, thesis 97/100) and Cisco Networking Academy; Information Security in Telecommunications at BSUIR, Minsk (2013–2015, studies)" src="assets/about-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
+  <img alt="Git log of education and QA experience" src="profile/cards/about-dark.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img alt="Tech stack: Java 17, Selenium, REST Assured, TestNG / JUnit 5, Python, FastAPI, SQL / MySQL, PostgreSQL, Postman / Newman, Gradle / Maven, GitHub Actions, Docker, Linux / Bash, JavaScript, OkHttp / JDBC, Cisco / TCP-IP" src="assets/stack-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
+  <img alt="Tools: Java, Python, JavaScript, Selenium, Postman, JUnit 5, Gradle, MySQL, PostgreSQL, FastAPI, Docker, GitHub Actions, Linux, Git, Cisco, Bash" src="profile/cards/stack-dark.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img alt="GitHub stats for xscofild: commits, pull requests, issues, stars, and public repositories" src="assets/stats-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
+  <img alt="GitHub commits, pull requests, issues, stars, and repositories" src="profile/cards/stats-dark.svg" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
+  <img alt="Public repository languages, one square per percent" src="profile/cards/languages-dark.svg" width="49%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg">
-  <img alt="Public repository languages, one square per percent" src="assets/languages-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
+  <img alt="Contribution graph with current and longest streaks" src="profile/cards/streak-dark.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/streak-light.svg">
-  <img alt="Last year of GitHub contributions, with total, current streak, and longest streak" src="assets/streak-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg">
+  <img alt="Projects" src="profile/cards/projects-dark.svg" width="100%">
 </picture>
 
 <br>
 
-<table>
-  <tr>
-    <td width="415">
-      <a href="https://github.com/xscofild/germany-visa-navigator-oss">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg">
-          <img alt="germany-visa-navigator-oss — Python, FastAPI, pytest, CI — Local German visa eligibility rule engine and PDF export" src="assets/project-1-dark.svg" width="415">
-        </picture>
-      </a>
-    </td>
-    <td width="415">
-      <a href="https://github.com/xscofild/QA76m_PhonebookAPI">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg">
-          <img alt="QA76m_PhonebookAPI — Java 17, OkHttp, TestNG, Gradle — API test automation framework with DTOs and token auth" src="assets/project-2-dark.svg" width="415">
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="415">
-      <a href="https://github.com/xscofild/QA76m_DemoQA_POM">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg">
-          <img alt="QA76m_DemoQA_POM — Java, Selenium, JUnit 5, AssertJ — Page Object Model UI automation across forms and widgets" src="assets/project-3-dark.svg" width="415">
-        </picture>
-      </a>
-    </td>
-    <td width="415">
-      <a href="https://github.com/xscofild/EVA-Cloud-Infrastructure">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/project-4-light.svg">
-          <img alt="EVA-Cloud-Infrastructure — GitHub Actions, PostgreSQL, Chromium — Synthetic database and browser smoke tests on CI runners" src="assets/project-4-dark.svg" width="415">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+  <a href="https://github.com/xscofild/germany-visa-navigator-oss">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
+  <img alt="germany-visa-navigator-oss — Local German visa eligibility rule engine, document parsing, and PDF export with CI regression." src="profile/cards/project-1-dark.svg" width="49%">
+</picture>
+  </a>
+  <a href="https://github.com/xscofild/QA76m_PhonebookAPI">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
+  <img alt="QA76m_PhonebookAPI — API test automation framework with DTOs, token-based auth, and env-based config." src="profile/cards/project-2-dark.svg" width="49%">
+</picture>
+  </a>
+  <a href="https://github.com/xscofild/QA76m_DemoQA_POM">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
+  <img alt="QA76m_DemoQA_POM — UI automation suite using Page Object Model across forms, widgets, alerts, and frames." src="profile/cards/project-3-dark.svg" width="49%">
+</picture>
+  </a>
+  <a href="https://github.com/xscofild/EVA-Cloud-Infrastructure">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
+  <img alt="EVA-Cloud-Infrastructure — Synthetic database and headless browser smoke tests running on GitHub-hosted runners." src="profile/cards/project-4-dark.svg" width="49%">
+</picture>
+  </a>
 
 <br>
 
-**Personal PWAs** · [`deutsch-sprint-90`](https://github.com/xscofild/deutsch-sprint-90) · [`drivinglicense-`](https://github.com/xscofild/drivinglicense-) · [`LifeReset`](https://github.com/xscofild/LifeReset)
-
-<br>
-
-🇹🇲 Turkmen (native) · 🇷🇺 Russian (C2) · 🇹🇷 Turkish (C2) · 🇬🇧 English (C1) · 🇩🇪 German (A2 → B1)
-
-<br>
-
-<table>
-  <tr>
-    <td>
-      <a href="https://www.linkedin.com/in/serdarkerimov/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg">
-          <img alt="LinkedIn" src="assets/btn-linkedin-dark.svg" width="176">
-        </picture>
-      </a>
-    </td>
-    <td>
-      <a href="https://x.com/SerdarKerimovvv">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/btn-x-light.svg">
-          <img alt="X" src="assets/btn-x-dark.svg" width="176">
-        </picture>
-      </a>
-    </td>
-    <td>
-      <a href="https://github.com/xscofild">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-github-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/btn-github-light.svg">
-          <img alt="GitHub" src="assets/btn-github-dark.svg" width="176">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+  <a href="https://github.com/xscofild">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg">
+  <img alt="GitHub" src="profile/cards/link-github-dark.svg" width="31%">
+</picture>
+  </a>
+  <a href="https://www.linkedin.com/in/serdarkerimov/">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg">
+  <img alt="LinkedIn" src="profile/cards/link-linkedin-dark.svg" width="31%">
+</picture>
+  </a>
+  <a href="https://x.com/SerdarKerimovvv">
+    <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-x-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-x-light.svg">
+  <img alt="X" src="profile/cards/link-x-dark.svg" width="31%">
+</picture>
+  </a>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
-  <img alt="git push origin main — Everything up-to-date. Open to QA Automation and Software Engineering roles in Germany." src="assets/footer-dark.svg" width="850">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
+  <img alt="git push origin main. Everything up-to-date." src="profile/cards/footer-dark.svg" width="100%">
 </picture>
 
 </div>

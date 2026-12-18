@@ -1,0 +1,86 @@
+{
+  "username": "xscofild",
+  "name": "SERDAR",
+  "role": "QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz)",
+  "location": "Chemnitz, Germany",
+  "about": [
+    {
+      "message": "admitted to M.Sc. Web Engineering @ TU Chemnitz",
+      "date": "Apr 2027",
+      "head": true
+    },
+    {
+      "message": "AQA internship @ UpTeam GmbH, Berlin (Onyx Spring Boot + MySQL)",
+      "date": "May 2026"
+    },
+    {
+      "message": "QA Manual & Automation Tester @ AIT TR GmbH (960 UE + 160h)",
+      "date": "Oct 2025"
+    },
+    {
+      "message": "Google Cybersecurity Professional & Google AI Essentials",
+      "date": "Dec 2024"
+    },
+    {
+      "message": "B.Sc. Telecommunications @ NTU KhPI (240 ECTS, Thesis 97/100) + Cisco NA",
+      "date": "Jun 2018"
+    },
+    {
+      "message": "InfoSec in Telecommunications @ BSUIR, Minsk (studies, no degree)",
+      "date": "Nov 2015"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Python",
+    "JavaScript",
+    "Selenium",
+    "Postman",
+    "JUnit 5",
+    "Gradle",
+    "MySQL",
+    "PostgreSQL",
+    "FastAPI",
+    "Docker",
+    "GitHub Actions",
+    "Linux",
+    "Git",
+    "Cisco",
+    "Bash"
+  ],
+  "projects": [
+    {
+      "repo": "germany-visa-navigator-oss",
+      "url": "https://github.com/xscofild/germany-visa-navigator-oss",
+      "description": "Local German visa eligibility rule engine, document parsing, and PDF export with CI regression.",
+      "language": "Python",
+      "tags": ["FastAPI", "pytest", "CI"]
+    },
+    {
+      "repo": "QA76m_PhonebookAPI",
+      "url": "https://github.com/xscofild/QA76m_PhonebookAPI",
+      "description": "API test automation framework with DTOs, token-based auth, and env-based config.",
+      "language": "Java",
+      "tags": ["OkHttp", "TestNG", "Gradle"]
+    },
+    {
+      "repo": "QA76m_DemoQA_POM",
+      "url": "https://github.com/xscofild/QA76m_DemoQA_POM",
+      "description": "UI automation suite using Page Object Model across forms, widgets, alerts, and frames.",
+      "language": "Java",
+      "tags": ["Selenium", "JUnit 5", "AssertJ"]
+    },
+    {
+      "repo": "EVA-Cloud-Infrastructure",
+      "url": "https://github.com/xscofild/EVA-Cloud-Infrastructure",
+      "description": "Synthetic database and headless browser smoke tests running on GitHub-hosted runners.",
+      "language": "Shell",
+      "tags": ["GitHub Actions", "PostgreSQL", "Chromium"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/xscofild" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/serdarkerimov/" },
+    { "label": "X", "url": "https://x.com/SerdarKerimovvv" }
+  ]
+}
