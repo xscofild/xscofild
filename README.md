@@ -1,6 +1,6 @@
 ## 👋 Hi, I'm Serdar
 
-**QA Engineer** based in **Chemnitz, Germany** 🇩🇪 — open to relocation
+**QA Engineer** · **M.Sc. Web Engineering (TU Chemnitz)** · Chemnitz, Germany 🇩🇪 — open to relocation
 
 **API Testing · UI Automation** | Java · Selenium · REST Assured · SQL
 
@@ -72,6 +72,7 @@ The project repository is internal; code is not part of this public portfolio.
 
 ### 🎓 Education & Certifications
 
+- **M.Sc. Web Engineering** — TU Chemnitz, Germany · Admitted for Summer Semester 2027
 - **QA Software Tester (Manual & Automation)** — AIT TR GmbH, Berlin · Oct 2025 – May 2026
   - 960 UE · DEKRA Certified · Diploma (FLDOE License #13240)
 - **Google Cybersecurity Professional Certificate** — Coursera / Google · 2024
