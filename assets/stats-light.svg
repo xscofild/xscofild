@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="210" viewBox="0 0 850 210" role="img">
+<title>GitHub stats for xscofild: 233 Commits, 7 PRs, 0 Issues, 8 Stars, 19 Repos</title>
+<style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.sq { transform-box: fill-box; transform-origin: center; }
+
+
+@keyframes reveal {
+  0%, 5% { opacity: 0; transform: scale(0.45); }
+  16%, 76% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: scale(0.6); }
+}
+.sq { opacity: 1; animation: reveal 14s linear infinite both; }
+.pop { opacity: 1; animation: fade 14s ease-in-out infinite both; }
+@keyframes fade {
+  0%, 18% { opacity: 0; }
+  30%, 78% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sq, .pop, .row, .branch, .glint, .status, .hot, .pip { animation: none !important; }
+}
+]]></style>
+<defs>
+  <clipPath id="card"><rect x="0.5" y="0.5" width="849" height="209" rx="16"/></clipPath>
+</defs>
+<rect x="0.5" y="0.5" width="849" height="209" rx="16" fill="#F6F8FA" stroke="#D0D7DE"/>
+<g clip-path="url(#card)">
+<rect class="sq" x="22" y="19" width="6" height="6" rx="1.32" fill="#A7F3D0" /><rect class="sq" x="30" y="19" width="6" height="6" rx="1.32" fill="#34D399" /><rect class="sq" x="38" y="19" width="6" height="6" rx="1.32" fill="#059669" /><rect class="sq" x="46" y="19" width="6" height="6" rx="1.32" fill="#047857" /><text class="mono" x="60" y="28" fill="#656D76" font-size="12" font-weight="600" letter-spacing="0.14em">STATS</text>
+<text class="mono" x="822" y="28" fill="#656D76" font-size="12" text-anchor="end">live · public</text>
+<rect class="sq" x="79" y="140" width="12" height="12" rx="2.64" fill="#A7F3D0" style="animation-delay:0.4s"/>
+<rect class="sq" x="79" y="126" width="12" height="12" rx="2.64" fill="#34D399" style="animation-delay:0.32s"/>
+<rect class="sq" x="79" y="112" width="12" height="12" rx="2.64" fill="#34D399" style="animation-delay:0.24s"/>
+<rect class="sq" x="79" y="98" width="12" height="12" rx="2.64" fill="#059669" style="animation-delay:0.16s"/>
+<rect class="sq" x="79" y="84" width="12" height="12" rx="2.64" fill="#047857" style="animation-delay:0.08s"/>
+<text class="sans pop" x="85" y="54" fill="#1F2328" font-size="26" font-weight="700" text-anchor="middle" style="animation-delay:0s">233</text>
+<text class="mono" x="85" y="180" fill="#656D76" font-size="12" letter-spacing="0.12em" text-anchor="middle">COMMITS</text>
+<rect class="sq" x="249" y="140" width="12" height="12" rx="2.64" fill="#A7F3D0" style="animation-delay:0.4s"/>
+<rect class="sq" x="249" y="126" width="12" height="12" rx="2.64" fill="#059669" style="animation-delay:0.32s"/>
+<rect class="sq" x="249" y="112" width="12" height="12" rx="2.64" fill="#047857" style="animation-delay:0.24s"/>
+<text class="sans pop" x="255" y="54" fill="#1F2328" font-size="26" font-weight="700" text-anchor="middle" style="animation-delay:0.16s">7</text>
+<text class="mono" x="255" y="180" fill="#656D76" font-size="12" letter-spacing="0.12em" text-anchor="middle">PRS</text>
+<rect class="sq" x="419" y="142" width="12" height="12" rx="2.64" fill="#EBEDF0" stroke="#D0D7DE" stroke-width="1"/>
+<text class="sans pop" x="425" y="54" fill="#1F2328" font-size="26" font-weight="700" text-anchor="middle" style="animation-delay:0.32s">0</text>
+<text class="mono" x="425" y="180" fill="#656D76" font-size="12" letter-spacing="0.12em" text-anchor="middle">ISSUES</text>
+<rect class="sq" x="589" y="140" width="12" height="12" rx="2.64" fill="#A7F3D0" style="animation-delay:0.72s"/>
+<rect class="sq" x="589" y="126" width="12" height="12" rx="2.64" fill="#059669" style="animation-delay:0.64s"/>
+<rect class="sq" x="589" y="112" width="12" height="12" rx="2.64" fill="#047857" style="animation-delay:0.5599999999999999s"/>
+<text class="sans pop" x="595" y="54" fill="#1F2328" font-size="26" font-weight="700" text-anchor="middle" style="animation-delay:0.48s">8</text>
+<text class="mono" x="595" y="180" fill="#656D76" font-size="12" letter-spacing="0.12em" text-anchor="middle">STARS</text>
+<rect class="sq" x="759" y="140" width="12" height="12" rx="2.64" fill="#A7F3D0" style="animation-delay:0.96s"/>
+<rect class="sq" x="759" y="126" width="12" height="12" rx="2.64" fill="#34D399" style="animation-delay:0.88s"/>
+<rect class="sq" x="759" y="112" width="12" height="12" rx="2.64" fill="#059669" style="animation-delay:0.8s"/>
+<rect class="sq" x="759" y="98" width="12" height="12" rx="2.64" fill="#047857" style="animation-delay:0.72s"/>
+<text class="sans pop" x="765" y="54" fill="#1F2328" font-size="26" font-weight="700" text-anchor="middle" style="animation-delay:0.64s">19</text>
+<text class="mono" x="765" y="180" fill="#656D76" font-size="12" letter-spacing="0.12em" text-anchor="middle">REPOS</text>
+</g>
+</svg>

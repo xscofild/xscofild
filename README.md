@@ -1,105 +1,144 @@
-## 👋 Hi, I'm Serdar
+<div align="center">
 
-**QA Engineer** based in **Chemnitz, Germany** 🇩🇪 — open to relocation
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="Serdar Kerimov — QA Automation Engineer, M.Sc. Web Engineering at TU Chemnitz, Chemnitz, Germany" src="assets/header-dark.svg" width="850">
+</picture>
 
-**API Testing · UI Automation** | Java · Selenium · REST Assured · SQL
+<br>
 
-Project-based QA experience with a Spring Boot + MySQL application at **UpTeam GmbH** (Berlin, 2026). Background in **IT infrastructure & networking** (Cisco, Linux, VPN) — I bring a systems-level perspective to QA: I think in terms of network layers, JWT lifecycle, HTTP-level debugging, and CI/CD environments.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/about-light.svg">
+  <img alt="git log: M.Sc. Web Engineering at TU Chemnitz (start Apr 2027); AQA internship at UpTeam GmbH, Berlin (Apr–May 2026); QA Manual and Automation Tester at AIT TR GmbH (960 UE + 160h); Google Cybersecurity and Google AI Essentials (2024); B.Sc. Telecommunications at NTU KhPI (240 ECTS, thesis 97/100) and Cisco Networking Academy; Information Security in Telecommunications at BSUIR, Minsk (2013–2015, studies)" src="assets/about-dark.svg" width="850">
+</picture>
 
----
+<br>
 
-### 🧰 Tech Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img alt="Tech stack: Java 17, Selenium, REST Assured, TestNG / JUnit 5, Python, FastAPI, SQL / MySQL, PostgreSQL, Postman / Newman, Gradle / Maven, GitHub Actions, Docker, Linux / Bash, JavaScript, OkHttp / JDBC, Cisco / TCP-IP" src="assets/stack-dark.svg" width="850">
+</picture>
 
-**Languages**
+<br>
 
-`Java 17` · `SQL` · `Python (basic)` · `Bash`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
+  <img alt="GitHub stats for xscofild: commits, pull requests, issues, stars, and public repositories" src="assets/stats-dark.svg" width="850">
+</picture>
 
-**Test Automation**
+<br>
 
-`Selenium WebDriver` · `REST Assured` · `TestNG` · `OkHttp` · `JDBC`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg">
+  <img alt="Public repository languages, one square per percent" src="assets/languages-dark.svg" width="850">
+</picture>
 
-**API & Debugging Tools**
+<br>
 
-`Postman` · `Swagger` · `Fiddler` · `Chrome DevTools`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/streak-light.svg">
+  <img alt="Last year of GitHub contributions, with total, current streak, and longest streak" src="assets/streak-dark.svg" width="850">
+</picture>
 
-**Build & CI/CD**
+<br>
 
-`Gradle` · `Jenkins (basic)` · `GitHub Actions` · `Docker` · `Git`
+<table>
+  <tr>
+    <td width="415">
+      <a href="https://github.com/xscofild/germany-visa-navigator-oss">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg">
+          <img alt="germany-visa-navigator-oss — Python, FastAPI, pytest, CI — Local German visa eligibility rule engine and PDF export" src="assets/project-1-dark.svg" width="415">
+        </picture>
+      </a>
+    </td>
+    <td width="415">
+      <a href="https://github.com/xscofild/QA76m_PhonebookAPI">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg">
+          <img alt="QA76m_PhonebookAPI — Java 17, OkHttp, TestNG, Gradle — API test automation framework with DTOs and token auth" src="assets/project-2-dark.svg" width="415">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="415">
+      <a href="https://github.com/xscofild/QA76m_DemoQA_POM">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg">
+          <img alt="QA76m_DemoQA_POM — Java, Selenium, JUnit 5, AssertJ — Page Object Model UI automation across forms and widgets" src="assets/project-3-dark.svg" width="415">
+        </picture>
+      </a>
+    </td>
+    <td width="415">
+      <a href="https://github.com/xscofild/EVA-Cloud-Infrastructure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/project-4-light.svg">
+          <img alt="EVA-Cloud-Infrastructure — GitHub Actions, PostgreSQL, Chromium — Synthetic database and browser smoke tests on CI runners" src="assets/project-4-dark.svg" width="415">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
 
-**Databases**
+<br>
 
-`MySQL` · `JDBC (DriverManager + PreparedStatement)`
+**Personal PWAs** · [`deutsch-sprint-90`](https://github.com/xscofild/deutsch-sprint-90) · [`drivinglicense-`](https://github.com/xscofild/drivinglicense-) · [`LifeReset`](https://github.com/xscofild/LifeReset)
 
-**Test Design**
+<br>
 
-`EP` · `BVA` · `Decision Tables` · `State Transition` · `Pairwise`
+🇹🇲 Turkmen (native) · 🇷🇺 Russian (C2) · 🇹🇷 Turkish (C2) · 🇬🇧 English (C1) · 🇩🇪 German (A2 → B1)
 
-**Infrastructure & Networking**
+<br>
 
-`TCP/IP` · `Linux/Bash` · `Cisco` · `VPN` · `Firewalls`
+<table>
+  <tr>
+    <td>
+      <a href="https://www.linkedin.com/in/serdarkerimov/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg">
+          <img alt="LinkedIn" src="assets/btn-linkedin-dark.svg" width="176">
+        </picture>
+      </a>
+    </td>
+    <td>
+      <a href="https://x.com/SerdarKerimovvv">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/btn-x-light.svg">
+          <img alt="X" src="assets/btn-x-dark.svg" width="176">
+        </picture>
+      </a>
+    </td>
+    <td>
+      <a href="https://github.com/xscofild">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/btn-github-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="assets/btn-github-light.svg">
+          <img alt="GitHub" src="assets/btn-github-dark.svg" width="176">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
 
----
+<br>
 
-### 💼 Project Experience
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img alt="git push origin main — Everything up-to-date. Open to QA Automation and Software Engineering roles in Germany." src="assets/footer-dark.svg" width="850">
+</picture>
 
-**QA / Test Automation (Project-based)** — UpTeam GmbH, Berlin · 2026
-
-Project **Onyx** — web-based task tracker (Spring Boot REST API, JWT auth, MySQL)
-
-- API automation framework: Java 17, REST Assured, TestNG, Gradle
-- DTO models & helper classes for Auth, Users, Projects, Tasks
-- Postman coverage (positive + negative) across all endpoints
-- JWT cookie handling for authenticated request flows
-- Data-driven negative tests with CSV + TestNG DataProvider + builder pattern
-- Selenium POM for UI workflows, E2E scenarios across UI + API
-- Backend validation via JDBC, HTTP-level root-cause analysis
-
-The project repository is internal; code is not part of this public portfolio.
-
----
-
-### 🚀 Featured Projects
-
-| Project | Stack | Focus |
-|---|---|---|
-| 📱 [**QA76m_PhonebookAPI**](https://github.com/xscofild/QA76m_PhonebookAPI) | Java, OkHttp, TestNG, Gson | API automation framework with config-driven setup |
-| 🖥️ [**QA76m_DemoQA_POM**](https://github.com/xscofild/QA76m_DemoQA_POM) | Java, Selenium, JUnit 5 | UI automation with Page Object Model |
-| 📞 [**QA76_PhonebookGUI**](https://github.com/xscofild/QA76_PhonebookGUI) | Java, Selenium, TestNG | UI tests + custom framework (models, data, fw layers) |
-| 📬 [**QA76m_Phonebook_Postman**](https://github.com/xscofild/QA76m_Phonebook_Postman) | Postman, Postman CLI, GitHub Actions | API collection and CI workflow |
-| 🎯 [**QA-PRO-Preparation**](https://xscofild.github.io/QA-PRO-Preparation/) | HTML, JS | Self-built QA interview preparation app |
-
----
-
-### 🎓 Education & Certifications
-
-- **QA Software Tester (Manual & Automation)** — AIT TR GmbH, Berlin · Oct 2025 – May 2026
-  - 960 UE · DEKRA Certified · Diploma (FLDOE License #13240)
-- **Google Cybersecurity Professional Certificate** — Coursera / Google · 2024
-- **B.Sc. Computer Science & Telecommunications** — NTU Kharkiv Polytechnic · 2015–2018
-  - Thesis: *Modeling Real-Time Traffic Intensity* — 97/100
-- **Cisco Networking Academy** — Networking Essentials · 2018
-
----
-
-### 🌍 Languages
-
-🇹🇲 Turkmen (native) · 🇷🇺 Russian (C2) · 🇹🇷 Turkish (C2) · 🇬🇧 English (C1) · 🇩🇪 German (A2)
-
----
-
-### QA Services
-
-- **REST API testing:** positive and negative scenarios, authentication, response validation, Postman collections and actionable defect reports.
-- **Web application testing:** functional, exploratory and regression testing, reproducible bug reports and test cases.
-- **Test automation:** Java-based API and browser smoke tests, maintainable test code and CI integration.
-
-Scope, access, deliverables and acceptance criteria are agreed before starting any engagement.
-
----
-
-### 📫 Get in Touch
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Serdar_Kerimov-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/serdarkerimov/)
-[![Email](https://img.shields.io/badge/Email-serdarkerimovv@gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:serdarkerimovv@gmail.com)
-
-💼 **Open to QA Automation Engineer roles in Germany** · Open to relocation
+</div>

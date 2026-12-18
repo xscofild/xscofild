@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="276" viewBox="0 0 850 276" role="img">
+<title>git log — 2027 feat(edu): admitted to M.Sc. Web Engineering @ TU Chemnitz (start Apr 2027); 2026 feat(qa): AQA Internship @ UpTeam GmbH, Berlin (Apr–May 2026 · Onyx Spring Boot + MySQL); 2025 chore(edu): QA Manual &amp; Automation Tester @ AIT TR GmbH (960 UE + 160h · Diploma); 2024 sec(cert): Google Cybersecurity Professional &amp; Google AI Essentials; 2018 grad(bsc): B.Sc. Telecommunications @ NTU KhPI (240 ECTS · Thesis 97/100) + Cisco NA; 2013 init(sec): InfoSec in Telecommunications @ BSUIR, Minsk (2013–2015, studies)</title>
+<style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.sq { transform-box: fill-box; transform-origin: center; }
+
+.row { opacity: 1; animation: rowIn 14s ease-in-out infinite both; }
+.branch { animation: draw 14s ease-in-out infinite; }
+@keyframes rowIn {
+  0%, 8% { opacity: 0; transform: translateX(-8px); }
+  18%, 78% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: translateX(6px); }
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 170; }
+  32%, 78% { stroke-dashoffset: 0; }
+  94%, 100% { stroke-dashoffset: 170; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sq, .pop, .row, .branch, .glint, .status, .hot, .pip { animation: none !important; }
+}
+]]></style>
+<defs>
+  <clipPath id="card"><rect x="0.5" y="0.5" width="849" height="275" rx="16"/></clipPath>
+</defs>
+<rect x="0.5" y="0.5" width="849" height="275" rx="16" fill="#161B22" stroke="#30363D"/>
+<g clip-path="url(#card)">
+<rect class="sq" x="22" y="21" width="6" height="6" rx="1.32" fill="#064E3B" /><rect class="sq" x="30" y="21" width="6" height="6" rx="1.32" fill="#059669" /><rect class="sq" x="38" y="21" width="6" height="6" rx="1.32" fill="#10B981" /><rect class="sq" x="46" y="21" width="6" height="6" rx="1.32" fill="#00FF88" /><text class="mono" x="60" y="30" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="0.14em">GIT LOG</text>
+<text class="mono" x="822" y="30" fill="#8B949E" font-size="12" text-anchor="end">git log --graph --oneline</text>
+<line class="branch" x1="30" y1="58" x2="30" y2="228" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="0"/>
+<rect class="sq row" x="25" y="53" width="10" height="10" rx="2.2" fill="#22D3EE" style="animation-delay:0.35s"/>
+<text class="mono row" x="48" y="58" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:0.35s">4f6f357</text>
+<text class="mono row" x="112" y="58" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:0.35s">2027</text>
+<text class="mono row" x="158" y="58" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:0.35s"><tspan fill="#22D3EE">feat(edu):</tspan> admitted to M.Sc. Web Engineering @ TU Chemnitz (start Apr 2027)</text>
+<rect class="sq row" x="25" y="87" width="10" height="10" rx="2.2" fill="#10B981" style="animation-delay:0.77s"/>
+<text class="mono row" x="48" y="92" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:0.77s">c8f03f7</text>
+<text class="mono row" x="112" y="92" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:0.77s">2026</text>
+<text class="mono row" x="158" y="92" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:0.77s"><tspan fill="#00FF88">feat(qa):</tspan> AQA Internship @ UpTeam GmbH, Berlin (Apr–May 2026 · Onyx Spring Boot + MySQL)</text>
+<rect class="sq row" x="25" y="121" width="10" height="10" rx="2.2" fill="#10B981" style="animation-delay:1.19s"/>
+<text class="mono row" x="48" y="126" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:1.19s">d10ba49</text>
+<text class="mono row" x="112" y="126" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:1.19s">2025</text>
+<text class="mono row" x="158" y="126" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:1.19s"><tspan fill="#00FF88">chore(edu):</tspan> QA Manual &amp; Automation Tester @ AIT TR GmbH (960 UE + 160h · Diploma)</text>
+<rect class="sq row" x="25" y="155" width="10" height="10" rx="2.2" fill="#10B981" style="animation-delay:1.6099999999999999s"/>
+<text class="mono row" x="48" y="160" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:1.6099999999999999s">be4c4bf</text>
+<text class="mono row" x="112" y="160" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:1.6099999999999999s">2024</text>
+<text class="mono row" x="158" y="160" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:1.6099999999999999s"><tspan fill="#00FF88">sec(cert):</tspan> Google Cybersecurity Professional &amp; Google AI Essentials</text>
+<rect class="sq row" x="25" y="189" width="10" height="10" rx="2.2" fill="#10B981" style="animation-delay:2.03s"/>
+<text class="mono row" x="48" y="194" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:2.03s">1ec2e65</text>
+<text class="mono row" x="112" y="194" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:2.03s">2018</text>
+<text class="mono row" x="158" y="194" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:2.03s"><tspan fill="#00FF88">grad(bsc):</tspan> B.Sc. Telecommunications @ NTU KhPI (240 ECTS · Thesis 97/100) + Cisco NA</text>
+<rect class="sq row" x="25" y="223" width="10" height="10" rx="2.2" fill="#10B981" style="animation-delay:2.45s"/>
+<text class="mono row" x="48" y="228" fill="#22D3EE" font-size="12" dominant-baseline="central" style="animation-delay:2.45s">a1271a8</text>
+<text class="mono row" x="112" y="228" fill="#8B949E" font-size="12" dominant-baseline="central" style="animation-delay:2.45s">2013</text>
+<text class="mono row" x="158" y="228" fill="#E6EDF3" font-size="12" dominant-baseline="central" style="animation-delay:2.45s"><tspan fill="#00FF88">init(sec):</tspan> InfoSec in Telecommunications @ BSUIR, Minsk (2013–2015, studies)</text>
+</g>
+</svg>

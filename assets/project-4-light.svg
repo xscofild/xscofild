@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="156" viewBox="0 0 415 156" role="img">
+<title>EVA-Cloud-Infrastructure — GitHub Actions · PostgreSQL · Chromium — Synthetic DB &amp; browser smoke tests on CI runners</title>
+<style><![CDATA[
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+.sq { transform-box: fill-box; transform-origin: center; }
+
+@keyframes reveal {
+  0%, 5% { opacity: 0; transform: scale(0.45); }
+  16%, 76% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: scale(0.6); }
+}
+.sq { opacity: 1; animation: reveal 14s linear infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .sq, .pop, .row, .branch, .glint, .status, .hot, .pip { animation: none !important; }
+}
+]]></style>
+<defs>
+  <clipPath id="card"><rect x="0.5" y="0.5" width="414" height="155" rx="16"/></clipPath>
+</defs>
+<rect x="0.5" y="0.5" width="414" height="155" rx="16" fill="#F6F8FA" stroke="#D0D7DE"/>
+<g clip-path="url(#card)">
+<rect class="sq" x="16" y="16" width="8" height="8" rx="1.76" fill="#A7F3D0" style="animation-delay:0s"/>
+<rect class="sq" x="28" y="16" width="8" height="8" rx="1.76" fill="#34D399" style="animation-delay:0.08s"/>
+<rect class="sq" x="40" y="16" width="8" height="8" rx="1.76" fill="#059669" style="animation-delay:0.16s"/>
+<rect class="sq" x="52" y="16" width="8" height="8" rx="1.76" fill="#047857" style="animation-delay:0.24s"/>
+<rect class="sq" x="64" y="16" width="8" height="8" rx="1.76" fill="#A7F3D0" style="animation-delay:0.32s"/>
+<rect class="sq" x="76" y="16" width="8" height="8" rx="1.76" fill="#34D399" style="animation-delay:0.4s"/>
+<rect class="sq" x="88" y="16" width="8" height="8" rx="1.76" fill="#059669" style="animation-delay:0.48s"/>
+<rect class="sq" x="100" y="16" width="8" height="8" rx="1.76" fill="#047857" style="animation-delay:0.56s"/>
+<rect class="sq" x="112" y="16" width="8" height="8" rx="1.76" fill="#A7F3D0" style="animation-delay:0.64s"/>
+<rect class="sq" x="124" y="16" width="8" height="8" rx="1.76" fill="#34D399" style="animation-delay:0.72s"/>
+<text class="mono" x="399" y="24" fill="#0284C7" font-size="12" text-anchor="end" font-weight="700">04</text>
+<text class="sans" x="16" y="62" fill="#1F2328" font-size="16" font-weight="700">EVA-Cloud-Infrastructure</text>
+<text class="sans" x="16" y="88" fill="#656D76" font-size="13">Synthetic DB &amp; browser smoke tests on CI runners</text>
+<rect class="sq" x="16" y="112" width="12" height="12" rx="2.64" fill="#0284C7" />
+<text class="mono" x="36" y="122" fill="#1F2328" font-size="12" dominant-baseline="central">GitHub Actions · PostgreSQL · Chromium</text>
+</g>
+</svg>
