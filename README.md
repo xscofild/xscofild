@@ -1,28 +1,63 @@
-<div align="center">
+# Serdar Kerimov
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="SERDAR: QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz), Chemnitz, Germany" width="100%"></picture>
+**QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz)**  
+Chemnitz, Germany · Open to **Werkstudent (Software Development / QA)** and **QA Automation / SDET** roles across Germany
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="About me, written as a git log" width="100%"></picture>
+Java-focused test automation engineer with hands-on experience in API testing, Selenium UI automation, and SQL/JDBC verification (Spring Boot + MySQL). Background in IT infrastructure and networking (TCP/IP, Linux, Cisco), with a systems-level approach to HTTP debugging, authentication flows, and CI/CD pipelines.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack: Java, Selenium, TestNG, REST Assured, Gradle, TypeScript, React, Node.js, Python, MySQL, Postman, Docker, Git, GitHub Actions, Linux, IntelliJ IDEA" width="100%"></picture>
+---
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Language breakdown as 100 squares" width="49%"></picture>
+## Tech Stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution calendar for the last year with the longest streak highlighted" width="100%"></picture>
+- **Languages:** Java 17, SQL, TypeScript, JavaScript, Python, Bash
+- **Test Automation:** Selenium WebDriver, REST Assured, TestNG, JUnit 5, OkHttp, JDBC
+- **API & Debugging:** Postman, Newman, Swagger / OpenAPI, Chrome DevTools, Fiddler
+- **Build, CI/CD & Infra:** Gradle, GitHub Actions, Docker, Git, Linux, TCP/IP, Cisco
+- **Databases & Test Design:** MySQL, EP, BVA, Decision Tables, State Transition, Pairwise
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Projects" width="100%"></picture>
+---
 
-<a href="https://github.com/xscofild/drivinglicense-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><img src="profile/cards/project-0-light.svg" alt="drivinglicense-: Installable offline DriveTheory B PWA for German driving-theory practice, with flashcards, question sets, and saved progress." width="49%"></picture></a>
-<a href="https://github.com/xscofild/Zikir40"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="Zikir40: Offline 40-day family dhikr and prayer tracker with daily counters, a progress calendar, and local-only storage." width="49%"></picture></a>
-<a href="https://github.com/xscofild/LifeReset"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="LifeReset: Lifestyle reset guide covering balanced nutrition, simple training, and a daily structure built for long-term consistency." width="49%"></picture></a>
-<a href="https://github.com/xscofild/QA76_PhonebookGUI"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="QA76_PhonebookGUI: Phonebook UI automation framework with Selenium, TestNG, ApplicationManager, and TestNG groups." width="49%"></picture></a>
+## Experience
 
-<a href="https://github.com/xscofild"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg"><img src="profile/cards/link-0-light.svg" alt="GitHub" width="23%"></picture></a>
-<a href="https://www.linkedin.com/in/serdarkerimov"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="LinkedIn" width="23%"></picture></a>
-<a href="https://x.com/SerdarKerimovvv"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" alt="X" width="23%"></picture></a>
-<a href="mailto:serdarkerimovv@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" alt="Email" width="23%"></picture></a>
+**Automated QA Engineer (Internship)** — UpTeam GmbH, Berlin · Apr – May 2026  
+*Project Onyx — web-based task tracker (Spring Boot REST API, JWT auth, MySQL)*
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main: Everything up-to-date" width="100%"></picture>
+- Built a Java 17 + REST Assured + TestNG + Gradle API automation framework with DTO models and reusable service helpers.
+- Covered Auth, Users, Projects, and Tasks endpoints with positive, negative, and data-driven CSV tests (`TestNG DataProvider`).
+- Automated UI workflows with Selenium WebDriver (Page Object Model) and end-to-end UI + API scenarios.
+- Validated backend persistence via JDBC and performed HTTP-level root-cause analysis. *(Internal repository.)*
 
-</div>
+---
+
+## Selected Engineering Projects
+
+| Repository | Stack | Focus |
+|---|---|---|
+| [QA76m_PhonebookAPI](https://github.com/xscofild/QA76m_PhonebookAPI) | Java, OkHttp, TestNG, Gson | Config-driven REST API automation framework |
+| [QA76m_DemoQA_POM](https://github.com/xscofild/QA76m_DemoQA_POM) | Java, Selenium, JUnit 5 | UI test automation structured with Page Object Model |
+| [QA76_PhonebookGUI](https://github.com/xscofild/QA76_PhonebookGUI) | Java, Selenium, TestNG | Layered UI framework (models, test data, application manager) |
+| [QA76m_Phonebook_Postman](https://github.com/xscofild/QA76m_Phonebook_Postman) | Postman, Newman, GitHub Actions | Data-driven API collection with automated CI runs |
+| [QA-PRO-Preparation](https://xscofild.github.io/QA-PRO-Preparation/) | HTML, JavaScript | Interactive QA engineering revision & interview prep app |
+
+---
+
+## Education & Certifications
+
+- **M.Sc. Web Engineering** — TU Chemnitz, Germany (admitted for Summer Semester 2027)
+- **QA Manual & Automation Tester** — AIT TR GmbH, Berlin (Oct 2025 – May 2026, 960 UE + 160 h)
+- **B.Sc. Telecommunications** — NTU KhPI, Ukraine (2015 – 2018, 240 ECTS, thesis 97/100)
+- **Information Security in Telecommunications** — BSUIR, Minsk (2013 – 2015, undergraduate studies)
+- **Certifications:** Google Cybersecurity (2024), Google AI Essentials (2024), Cisco Networking Essentials (2018)
+
+---
+
+## Languages
+
+Turkmen (Native) · Russian (C2) · Turkish (C2) · English (C1) · German (A2)
+
+---
+
+## Contact
+
+- **LinkedIn:** [linkedin.com/in/serdarkerimov](https://www.linkedin.com/in/serdarkerimov/)
+- **Email:** [serdarkerimovv@gmail.com](mailto:serdarkerimovv@gmail.com)
