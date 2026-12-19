@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=59250be24f">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=cbabfa26a2">
-  <img src="profile/cards/header-light.svg?v=cbabfa26a2" alt="Serdar Kerimov, QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz), Chemnitz, Germany. Square portrait and contribution-built name." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=ec4dcba6c9">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=834a8d8cbd">
+  <img src="profile/cards/header-light.svg?v=834a8d8cbd" alt="Serdar Kerimov, QA Automation Engineer · M.Sc. Web Engineering (TU Chemnitz), Chemnitz, Germany. Square portrait and contribution-built name." width="100%">
 </picture>
 </p>
 
@@ -24,9 +24,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=58b0b81bcc">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=28f7e8f716">
-  <img src="profile/cards/stats-light.svg?v=28f7e8f716" alt="GitHub stats: 253 commits, 10 pull requests, 0 issues, 8 stars, 18 repositories." width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=8bce48b5bd">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=5aee7cb2d2">
+  <img src="profile/cards/stats-light.svg?v=5aee7cb2d2" alt="GitHub stats: 253 commits, 11 pull requests, 0 issues, 8 stars, 18 repositories." width="49%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=9fb488da21">
@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=10dc682aa4">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=90f4a27ee1">
-  <img src="profile/cards/streak-light.svg?v=90f4a27ee1" alt="Contribution streak: 268 contributions in the last year." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=691aa76baa">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=689c5b9ed9">
+  <img src="profile/cards/streak-light.svg?v=689c5b9ed9" alt="Contribution streak: 269 contributions in the last year." width="100%">
 </picture>
 </p>
 
