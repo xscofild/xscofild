@@ -162,7 +162,7 @@ const GLYPH = Object.fromEntries(Object.entries({
   J: '..###/...#./...#./...#./...#./#..#./.##..', K: '#...#/#..#./#.#../##.../#.#../#..#./#...#', L: '#..../#..../#..../#..../#..../#..../#####',
   M: '#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#', N: '#...#/##..#/#.#.#/#..##/#...#/#...#/#...#', O: '.###./#...#/#...#/#...#/#...#/#...#/.###.',
   P: '####./#...#/#...#/####./#..../#..../#....', Q: '.###./#...#/#...#/#...#/#.#.#/#..#./.##.#', R: '####./#...#/#...#/####./#.#../#..#./#...#',
-  S: '.####/#..../#..../.###./....#/....#/####.', T: '#####/..#../..#../..#../..#../..#../..#..', U: '#...#/#...#/#...#/#...#/#...#/#...#/.###.',
+  S: '.###./#...#/#..../.###./....#/#...#/.###.', T: '#####/..#../..#../..#../..#../..#../..#..', U: '#...#/#...#/#...#/#...#/#...#/#...#/.###.',
   V: '#...#/#...#/#...#/#...#/#...#/.#.#./..#..', W: '#...#/#...#/#...#/#.#.#/#.#.#/##.##/#...#', X: '#...#/#...#/.#.#./..#../.#.#./#...#/#...#',
   Y: '#...#/#...#/.#.#./..#../..#../..#../..#..', Z: '#####/....#/...#./..#../.#.../#..../#####',
 }).map(([k, v]) => [k, v.split('/')]));
@@ -304,7 +304,6 @@ async function header(T, photo) {
   const lit = new Set();
   [...name].forEach((ch, i) => GLYPH[ch].forEach((row, r) => [...row].forEach((v, k) => { if (v === '#') lit.add(`${1 + i * 6 + k},${1 + r}`); })));
   const R = rng(7), HF = 'opacity:0;transform:scale(.2);fill:var(--r)', RS = 'opacity:1;transform:scale(1);fill:var(--r)', ON = 'opacity:1;transform:scale(1);fill:var(--on)';
-  const clip = [];
   for (let r = 0; r < GR; r++) for (let k = 0; k < GC; k++) {
     const x = gx + k * pitch, y = gy + r * pitch, rv = R(), rl = rv < 0.6 ? 0 : rv < 0.9 ? 1 : 2, rc = T.sh[rl];
     const dp = 0.2 + k * 0.03 + r * 0.01;
@@ -312,13 +311,8 @@ async function header(T, photo) {
       const dl = 2.0 + k * 0.055, ca = 9.6 + k * 0.01;
       const cls = c.K([[0, HF], [dp, HF], [dp + 0.45, RS], [dl, RS], [dl + 0.35, ON], [ca, ON], [ca + 0.5, HF]]);
       c.rect(x, y, sz, sz, { rx: 3.5, fill: T.sh[4], cls, style: `--r:${rc}` });
-      clip.push(`<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="3.5"/>`);
     } else c.rect(x, y, sz, sz, { rx: 3.5, fill: rc, cls: c.anim('pop', dp) });
   }
-  const off = 'opacity:0;transform:translateX(-140px)';
-  const sweep = c.K([[0, off], [5.0, 'opacity:1;transform:translateX(-140px)'], [7.0, 'opacity:1;transform:translateX(800px)'], [7.05, 'opacity:0;transform:translateX(800px)'], [7.1, off]]);
-  c.raw(`<defs><clipPath id="nm">${clip.join('')}</clipPath><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`);
-  c.raw(`<g clip-path="url(#nm)"><rect class="${sweep}" x="${gx}" y="${gy}" width="140" height="${GR * pitch}" fill="url(#sw)" style="opacity:0"/></g>`);
 
   const ty = gy + GR * pitch + 48;
   c.text(gx, ty, cfg.role, { size: 20, bold: true, cls: c.anim('fade', 1.4) });
