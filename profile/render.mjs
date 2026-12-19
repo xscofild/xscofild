@@ -168,26 +168,69 @@ const GLYPH = Object.fromEntries(Object.entries({
 }).map(([k, v]) => [k, v.split('/')]));
 
 /* ───────────── photo → 40×40 grid ───────────── */
+const isSkin = (R, G, B) => {
+  const l = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+  const cb = 128 - 0.168736 * R - 0.331264 * G + 0.5 * B;
+  const cr = 128 + 0.5 * R - 0.418688 * G - 0.081312 * B;
+  return cb > 77 && cb < 135 && cr > 133 && cr < 180 && l > 0.18;
+};
+function headMask(rgb, dilate = 2) {
+  const skin = Array.from({ length: 40 }, (_, j) => Array.from({ length: 40 }, (_, i) => {
+    const p = (j * 40 + i) * 3;
+    return isSkin(rgb[p], rgb[p + 1], rgb[p + 2]);
+  }));
+  const subject = skin.map(row => row.slice());
+  for (let j = 0; j < 40; j++) for (let i = 0; i < 40; i++) {
+    if (!skin[j][i]) continue;
+    for (let dj = -dilate; dj <= dilate; dj++) for (let di = -dilate; di <= dilate; di++) {
+      const y = j + dj, x = i + di;
+      if (y < 0 || x < 0 || y > 39 || x > 39 || di * di + dj * dj > dilate * dilate + 1) continue;
+      subject[y][x] = true;
+    }
+  }
+  return subject;
+}
+function faceTone(lum) {
+  let t = Math.max(0, Math.min(1, lum / 255));
+  const s = t * t * (3 - 2 * t);
+  t = t * 0.4 + s * 0.6;
+  return Math.pow(t, 1.08) * 255;
+}
 async function photoGrid() {
   const avatarPath = path.join(REPO, 'profile', 'avatar.jpg');
   const meta = await sharp(avatarPath).metadata();
   const cropSize = Math.round(Math.min(meta.width * 0.52, meta.height * 0.43));
   const left = Math.max(0, Math.min(meta.width - cropSize, Math.round(meta.width * 0.72 - cropSize * 0.5)));
   const top = Math.max(0, Math.min(meta.height - cropSize, Math.round(meta.height * 0.29 - cropSize * 0.5)));
-  const { data: rgb } = await sharp(avatarPath)
-    .extract({ left, top, width: cropSize, height: cropSize })
+  const crop = sharp(avatarPath).extract({ left, top, width: cropSize, height: cropSize });
+  const { data: raw } = await crop.clone()
     .resize(40, 40, { kernel: 'lanczos3' })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
+  const { data: rgb } = await crop.clone()
+    .normalize()
+    .resize(40, 40, { kernel: 'lanczos3' })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const subject = headMask(raw);
   const cells = [];
   for (let j = 0; j < 40; j++) {
     for (let i = 0; i < 40; i++) {
       const p = (j * 40 + i) * 3;
-      const lum = 0.2126 * rgb[p] + 0.7152 * rgb[p + 1] + 0.0722 * rgb[p + 2];
+      const dist = Math.hypot(i - 19.5, j - 19.5);
+      const r = dist / 20;
+      const inCircle = dist < 20.2;
+      let lum = 0.2126 * rgb[p] + 0.7152 * rgb[p + 1] + 0.0722 * rgb[p + 2];
+      if (inCircle && subject[j][i] && r < 0.78) lum = faceTone(lum);
       const level = Math.max(0, Math.min(6, Math.floor(lum / 36.6)));
-      const inCircle = ((i - 19.5) ** 2 + (j - 19.5) ** 2) < 20.2 ** 2;
-      cells.push({ level, inCircle });
+      let fade = 0;
+      if (r > 0.78) {
+        fade = Math.min(1, (r - 0.78) / 0.22);
+        fade = fade * fade * (3 - 2 * fade);
+      }
+      cells.push({ level, inCircle, subject: inCircle && subject[j][i], fade });
     }
   }
   return cells;
@@ -248,8 +291,9 @@ async function header(T, photo) {
   const P = 9, x0 = 45, y0 = 30;
   for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
     const cell = photo[y * 40 + x];
-    if (cell.inCircle) {
-      c.rect(x0 + x * P, y0 + y * P, 7.4, 7.4, { rx: 1.8, fill: PORTRAIT[T.id][cell.level], cls: c.anim('pop', 0.1 + ((x + y) / 78) * 1.7) });
+    if (cell.subject) {
+      const fill = cell.fade ? mix(PORTRAIT[T.id][cell.level], T.sh[0], cell.fade) : PORTRAIT[T.id][cell.level];
+      c.rect(x0 + x * P, y0 + y * P, 7.4, 7.4, { rx: 1.8, fill, cls: c.anim('pop', 0.1 + ((x + y) / 78) * 1.7) });
     } else {
       c.rect(x0 + x * P, y0 + y * P, 7.4, 7.4, { rx: 1.8, fill: T.sh[0], style: 'opacity:.32' });
     }
